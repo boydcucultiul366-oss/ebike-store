@@ -1,0 +1,81 @@
+import type { Metadata } from "next";
+import { STORE_CONFIG } from "@/config/store";
+
+export const metadata: Metadata = {
+  title: "Personvernerklæring",
+  description: `Personvernerklæring for ${STORE_CONFIG.legalBusinessName} (${STORE_CONFIG.domain}) i samsvar med GDPR og norsk personopplysningslov.`,
+};
+
+export default function PrivacyPolicyPage() {
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+        Personvernerklæring
+      </h1>
+      <p className="mt-3 text-sm text-slate-500">
+        Behandlingsansvarlig: {STORE_CONFIG.legalBusinessName},{" "}
+        {STORE_CONFIG.businessAddress.formatted}
+      </p>
+
+      <div className="mt-8 space-y-8 text-sm leading-relaxed text-slate-700">
+        <section>
+          <h2 className="text-lg font-semibold text-slate-900">
+            1. Hvilke opplysninger vi samler inn
+          </h2>
+          <p className="mt-2">
+            Når du legger inn en bestilling eller kontakter oss på{" "}
+            {STORE_CONFIG.domain}, samler vi kun inn opplysninger som er
+            nødvendige for å levere varen og yte kundeservice: navn,
+            e-postadresse, leveringsadresse (gateadresse, postnummer, poststed)
+            og eventuelle leveringsbeskjeder. Vi samler ikke inn eller lagrer
+            betalingskortinformasjon, da alle kjøp betales med Kontant ved
+            levering (COD).
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-slate-900">
+            2. Formål og behandlingsgrunnlag
+          </h2>
+          <p className="mt-2">
+            Personopplysningene behandles for å oppfylle kjøpsavtalen med deg
+            (GDPR art. 6 nr. 1 bokstav b), herunder utsendelse av
+            ordrebekreftelse, transport og levering av el-sykkel, samt
+            håndtering av garanti, reklamasjon og retur (GDPR art. 6 nr. 1
+            bokstav c).
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-slate-900">
+            3. Deling med tredjeparter
+          </h2>
+          <p className="mt-2">
+            Vi selger aldri dine personopplysninger. Opplysninger deles kun med
+            transportpartner for levering av bestillingen din, samt teknisk
+            e-postleverandør for utsendelse av ordrebekreftelse.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-slate-900">
+            4. Lagringstid og dine rettigheter
+          </h2>
+          <p className="mt-2">
+            Ordreopplysninger oppbevares i henhold til norsk bokføringslov (5
+            år). Du har rett til innsyn, retting, sletting og begrensning av
+            behandlingen av dine personopplysninger. For å utøve dine
+            rettigheter, send en e-post til{" "}
+            <a
+              href={`mailto:${STORE_CONFIG.supportEmail}`}
+              className="font-medium text-emerald-700 underline"
+            >
+              {STORE_CONFIG.supportEmail}
+            </a>
+            .
+          </p>
+        </section>
+      </div>
+    </div>
+  );
+}

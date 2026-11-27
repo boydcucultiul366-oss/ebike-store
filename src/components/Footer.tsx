@@ -1,0 +1,152 @@
+import Link from "next/link";
+import { Clock, Mail, MapPin, Truck, Zap } from "lucide-react";
+import { STORE_CONFIG } from "@/config/store";
+
+export function Footer() {
+  const year = new Date().getFullYear();
+
+  return (
+    <footer className="border-t border-slate-200 bg-slate-950 text-slate-300">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-4">
+          {/* Brand & Business Details (GMC required) */}
+          <div className="space-y-4">
+            <Link
+              href="/"
+              className="flex items-center gap-2 text-lg font-bold text-white"
+            >
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-emerald-600 text-white">
+                <Zap className="h-4 w-4" />
+              </span>
+              <span>{STORE_CONFIG.brandName}</span>
+            </Link>
+            <p className="text-sm leading-relaxed text-slate-400">
+              Norsk nettbutikk for godkjente 250W el-sykler til by, terreng og
+              transport. Alle priser inkluderer 25 % mva og gratis levering i
+              hele Norge.
+            </p>
+            <div className="inline-flex items-center gap-2 rounded-md border border-slate-800 bg-slate-900 px-3 py-2 text-xs text-emerald-400">
+              <Truck className="h-4 w-4 shrink-0" />
+              <span>Betalingsmåte: {STORE_CONFIG.payment.methodLabel}</span>
+            </div>
+          </div>
+
+          {/* Kontaktinformasjon (Email-only + Physical Address for GMC) */}
+          <div className="space-y-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
+              Kontaktinformasjon
+            </h2>
+            <ul className="space-y-3 text-sm">
+              <li className="flex items-start gap-2.5">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                <div>
+                  <p className="font-medium text-white">
+                    {STORE_CONFIG.legalBusinessName}
+                  </p>
+                  <p>{STORE_CONFIG.businessAddress.street}</p>
+                  <p>
+                    {STORE_CONFIG.businessAddress.postalCode}{" "}
+                    {STORE_CONFIG.businessAddress.city}
+                  </p>
+                  <p>{STORE_CONFIG.businessAddress.country}</p>
+                </div>
+              </li>
+              <li className="flex items-center gap-2.5">
+                <Mail className="h-4 w-4 shrink-0 text-emerald-500" />
+                <a
+                  href={`mailto:${STORE_CONFIG.supportEmail}`}
+                  className="text-emerald-400 underline-offset-4 hover:underline"
+                >
+                  {STORE_CONFIG.supportEmail}
+                </a>
+              </li>
+              <li className="flex items-start gap-2.5">
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
+                <div>
+                  <p>{STORE_CONFIG.supportHours}</p>
+                  <p className="text-xs text-slate-400">
+                    {STORE_CONFIG.responseSla}
+                  </p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          {/* Snarveier */}
+          <div className="space-y-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
+              Butikk & Informasjon
+            </h2>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link href="/shop" className="hover:text-white">
+                  Alle el-sykler
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-white">
+                  Om oss
+                </Link>
+              </li>
+              <li>
+                <Link href="/contact" className="hover:text-white">
+                  Kontakt oss
+                </Link>
+              </li>
+              <li>
+                <Link href="/cart" className="hover:text-white">
+                  Handlekurv
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Retningslinjer (all 5 GMC policies accessible in 1 click) */}
+          <div className="space-y-3">
+            <h2 className="text-sm font-semibold uppercase tracking-wider text-white">
+              Kjøpsvilkår & Retningslinjer
+            </h2>
+            <ul className="space-y-2.5 text-sm">
+              <li>
+                <Link href="/shipping-policy" className="hover:text-white">
+                  Frakt og levering
+                </Link>
+              </li>
+              <li>
+                <Link href="/return-policy" className="hover:text-white">
+                  Retur og angrerett
+                </Link>
+              </li>
+              <li>
+                <Link href="/payment-policy" className="hover:text-white">
+                  Betaling (Kontant ved levering)
+                </Link>
+              </li>
+              <li>
+                <Link href="/privacy-policy" className="hover:text-white">
+                  Personvernerklæring
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms-of-service" className="hover:text-white">
+                  Salgsbetingelser
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-8 text-xs text-slate-400 sm:flex-row">
+          <p>
+            © {year} {STORE_CONFIG.legalBusinessName} ({STORE_CONFIG.domain}).
+            Alle rettigheter forbeholdt.
+          </p>
+          <p>
+            Adresse: {STORE_CONFIG.businessAddress.formatted} · E-post:{" "}
+            {STORE_CONFIG.supportEmail}
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+}

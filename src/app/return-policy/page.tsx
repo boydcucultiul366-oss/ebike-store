@@ -1,0 +1,123 @@
+import type { Metadata } from "next";
+import { formatPrice, STORE_CONFIG } from "@/config/store";
+
+export const metadata: Metadata = {
+  title: "Retur og angrerett",
+  description: `${STORE_CONFIG.returns.returnWindowDays} dagers retur- og angrerett hos ${STORE_CONFIG.brandName}. Ingen returgebyr og rask bankoverføring.`,
+};
+
+export default function ReturnPolicyPage() {
+  const { returns } = STORE_CONFIG;
+
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+        Retur og angrerett
+      </h1>
+      <p className="mt-3 text-sm text-slate-500">
+        Gjelder for alle kjøp hos {STORE_CONFIG.legalBusinessName} (
+        {STORE_CONFIG.domain})
+      </p>
+
+      <div className="mt-8 space-y-8 text-sm leading-relaxed text-slate-700">
+        <section>
+          <h2 className="text-lg font-semibold text-slate-900">
+            1. {returns.returnWindowDays} dagers returrett og angrerett
+          </h2>
+          <p className="mt-2">
+            I tillegg til lovfestet 14 dagers angrerett etter norsk
+            angrerettlov tilbyr vi{" "}
+            <strong>{returns.returnWindowDays} dagers åpent kjøp</strong> fra
+            den dagen du mottok el-sykkelen.
+          </p>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-slate-900">
+            2. Betingelser for retur
+          </h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            <li>
+              <strong>Angrerett / åpent kjøp:</strong> Varen må være ubrukt og i
+              samme stand som ved mottak, komplett med batteri, nøkler, lader,
+              tilbehør og originalemballasje.
+            </li>
+            <li>
+              <strong>Defekt eller transportskadet vare:</strong> Dersom
+              el-sykkelen har produksjonsfeil eller skade ved levering, har du
+              full reklamasjonsrett i 5 år etter forbrukerkjøpsloven og 2 års
+              garanti.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-slate-900">
+            3. Returfrakt og gebyrer
+          </h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5">
+            <li>
+              <strong>Returgebyr (restocking fee):</strong>{" "}
+              {returns.restockingFee === 0
+                ? "0 kr (ingen gebyrer)"
+                : formatPrice(returns.restockingFee)}
+              .
+            </li>
+            <li>
+              <strong>Kostnad for returfrakt ved angrerett:</strong> Kunden
+              dekker kostnaden for returfrakt ved bruk av angrerett / åpent kjøp.
+            </li>
+            <li>
+              <strong>Kostnad for returfrakt ved feil eller skade:</strong>{" "}
+              {STORE_CONFIG.brandName} dekker all returfrakt dersom varen er
+              defekt, feillevert eller skadet under transport.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-slate-900">
+            4. Slik sender du en retur
+          </h2>
+          <ol className="mt-3 list-decimal space-y-2 pl-5">
+            <li>
+              Send en e-post til{" "}
+              <a
+                href={`mailto:${STORE_CONFIG.supportEmail}`}
+                className="font-medium text-emerald-700 underline"
+              >
+                {STORE_CONFIG.supportEmail}
+              </a>{" "}
+              innen {returns.returnWindowDays} dager etter levering med ditt
+              ordrenummer og årsak til retur.
+            </li>
+            <li>
+              Vi svarer innen 24 virketimer med returinstruksjoner og
+              bekreftelse.
+            </li>
+            <li>
+              Send varen forsvarlig innpakket til vår returadresse:
+              <br />
+              <strong className="text-slate-900">
+                {STORE_CONFIG.legalBusinessName},{" "}
+                {STORE_CONFIG.businessAddress.formatted}
+              </strong>
+            </li>
+          </ol>
+        </section>
+
+        <section>
+          <h2 className="text-lg font-semibold text-slate-900">
+            5. Tilbakebetaling (refusjon ved COD-bestillinger)
+          </h2>
+          <p className="mt-2">
+            Siden bestillinger betales med Kontant ved levering (COD), skjer
+            refusjon via <strong>{returns.refundMethod}</strong>. Når returen er
+            mottatt og kontrollert på vårt lager, utbetales beløpet innen{" "}
+            <strong>{returns.refundProcessingDays} virkedager</strong>.
+          </p>
+        </section>
+      </div>
+    </div>
+  );
+}

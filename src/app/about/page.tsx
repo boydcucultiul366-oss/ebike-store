@@ -1,0 +1,113 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { Mail, MapPin, ShieldCheck, Truck } from "lucide-react";
+import { STORE_CONFIG } from "@/config/store";
+
+export const metadata: Metadata = {
+  title: "Om oss",
+  description: `Lær mer om ${STORE_CONFIG.brandName} – norsk forhandler av godkjente 250W el-sykler med base på Åfarnes i Møre og Romsdal.`,
+};
+
+export default function AboutPage() {
+  return (
+    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+      <h1 className="text-3xl font-bold tracking-tight text-slate-900">
+        Om {STORE_CONFIG.brandName}
+      </h1>
+
+      <div className="mt-6 space-y-5 text-base leading-relaxed text-slate-700">
+        <p>
+          <strong>{STORE_CONFIG.legalBusinessName}</strong> holder til på{" "}
+          {STORE_CONFIG.businessAddress.formatted} og tilbyr et nøye utvalgt
+          sortiment av elektriske sykler tilpasset norske veier, bakker og
+          årstider.
+        </p>
+        <p>
+          Vårt mål er å gjøre det enkelt og trygt å kjøpe el-sykkel på nett i
+          Norge. Alle våre modeller følger norske og europeiske regler for
+          el-sykler (EN 15194: 250W nominell motoreffekt og pedalassistanse opp
+          til 25 km/t), slik at de kan brukes fritt på offentlig vei og
+          sykkelsti.
+        </p>
+        <p>
+          For å gi kundene våre maksimal trygghet tilbyr vi{" "}
+          <strong>{STORE_CONFIG.payment.methodLabel}</strong> uten
+          forskuddsbetaling og med {STORE_CONFIG.payment.codFee} kr i
+          oppkravsgebyr. Du mottar ordrebekreftelse på e-post, følger sendingen
+          med sporing, og betaler først ved levering.
+        </p>
+      </div>
+
+      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+          <MapPin className="h-5 w-5 text-emerald-600" />
+          <h2 className="mt-3 text-base font-semibold text-slate-900">
+            Forretningsadresse
+          </h2>
+          <p className="mt-2 text-sm text-slate-700">
+            {STORE_CONFIG.legalBusinessName}
+            <br />
+            {STORE_CONFIG.businessAddress.street}
+            <br />
+            {STORE_CONFIG.businessAddress.postalCode}{" "}
+            {STORE_CONFIG.businessAddress.city}
+            <br />
+            {STORE_CONFIG.businessAddress.country}
+          </p>
+        </div>
+
+        <div className="rounded-2xl border border-slate-200 bg-slate-50 p-6">
+          <Mail className="h-5 w-5 text-emerald-600" />
+          <h2 className="mt-3 text-base font-semibold text-slate-900">
+            Kundeservice på e-post
+          </h2>
+          <p className="mt-2 text-sm text-slate-700">
+            E-post:{" "}
+            <a
+              href={`mailto:${STORE_CONFIG.supportEmail}`}
+              className="font-medium text-emerald-700 underline"
+            >
+              {STORE_CONFIG.supportEmail}
+            </a>
+            <br />
+            Åpningstider: {STORE_CONFIG.supportHours}
+            <br />
+            {STORE_CONFIG.responseSla}
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-10 grid grid-cols-1 gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:grid-cols-2">
+        <div className="flex items-start gap-3">
+          <Truck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+          <div className="text-sm text-slate-700">
+            <strong className="text-slate-900">Gratis frakt i Norge</strong>
+            <p className="mt-1">
+              Rask behandling ({STORE_CONFIG.shipping.handlingDaysMin}–
+              {STORE_CONFIG.shipping.handlingDaysMax} virkedager) og trygg
+              levering hjem til deg.
+            </p>
+          </div>
+        </div>
+        <div className="flex items-start gap-3">
+          <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+          <div className="text-sm text-slate-700">
+            <strong className="text-slate-900">
+              {STORE_CONFIG.returns.returnWindowDays} dagers returrett
+            </strong>
+            <p className="mt-1">
+              Full oversikt i vår{" "}
+              <Link
+                href="/return-policy"
+                className="font-medium text-emerald-700 underline"
+              >
+                retur- og angrerettspolicy
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
